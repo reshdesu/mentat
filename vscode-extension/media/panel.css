@@ -1,6 +1,6 @@
   * { box-sizing: border-box; }
   /* Dune palette: spice (melange orange) and sand. Darker variants keep contrast on light themes. */
-  body { --m-spice: #e8913a; --m-sand: #d9b36c; --m-ember: #d46b2e; --m-teal: #4ec9b0; --m-ibad: #4a8cff; --m-oasis: #6bbfb0; --m-bene: #c39bd3; }
+  body { --m-spice: #3a8ee8; --m-sand: #d9b36c; --m-ember: #d46b2e; --m-teal: #4ec9b0; --m-ibad: #4a8cff; --m-oasis: #6bbfb0; --m-bene: #c39bd3; }
   body.vscode-light { --m-spice: #984516; --m-sand: #8c6a2e; --m-ember: #9a4316; --m-teal: #0f7b6c; --m-ibad: #1d4ed8; --m-oasis: #22665a; --m-bene: #7d4a96; }
   /* One accent per mode (Ask Bene Gesserit violet, Edit oasis teal, Auto spice, Shai-Hulud Fremen blue): its button, the composer
      border and the active rail dot. Each keeps at least 3:1 on the chat background in dark and light. */
@@ -30,7 +30,7 @@
     display: none;
   }
   .topbar {
-    display: flex; align-items: center; gap: 4px; padding: 5px 8px; height: 32px;
+    display: flex; align-items: center; gap: 4px; padding: 5px 8px; height: 44px;
     border-bottom: 1px solid var(--vscode-panel-border); flex-shrink: 0; overflow: hidden;
   }
   .local-pill {
