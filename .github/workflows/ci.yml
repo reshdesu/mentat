@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+  merge_group:  # GitHub merge queue (docs/merge-queue.md): required checks must also run here
   push:
     branches: [main]
   workflow_dispatch:
