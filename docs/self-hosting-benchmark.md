@@ -460,3 +460,16 @@ review off. Results are in `~/.cache/mentat-bench/results/<run>-vast-low`.
   8 GB beside VS Code, but it is not proven. RAM sampling is in draft PR 317.
 - Spent $0.19 on the three boxes. Next run (needs approval): plan a39b703bd5, CPU tier with `--hang 1800`, one box
   each for nemotron-3-nano:4b and qwen3.5:4b, ~$0.22 likely, $1.50 ceiling.
+
+## Held-out tasks (Dec 19)
+
+The 15 repo tasks are at ceiling: Sonnet and Haiku both pass 15/15 (#366). `pr_tasks.json` entries with `"heldout": true`
+are harder tasks from real merged PRs (Dec 18-19 bugs mentat hit on itself): several files, hidden fail-to-pass tests, and a
+prompt written from the problem, naming only the interface the tests call and the exact strings they assert.
+`run.py --heldout` runs just those.
+
+Rules: never tune a prompt, rule or switch against these tasks (screen on the 15 repo tasks, confirm here). A prompt may be
+fixed only when a Claude run shows the spec was missing something the tests need, and the fix goes in the same PR as a note.
+Proof: `run.py --selftest --only <ids>` (fails on base, passes on the PR's merge commit). The full-suite regression check also
+runs; `tests/test_hang_regressions.py::test_silent_command_times_out_and_kills_children` fails in some sandboxes (cloud
+containers), not because of a task.

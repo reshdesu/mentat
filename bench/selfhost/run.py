@@ -417,6 +417,8 @@ def main() -> int:
     ap.add_argument("--switch", default="", help="mentat: comma-separated harness switches to turn on, e.g. "
                     "READ_LEDGER,TEST_FIRST (src/mentat/switches.py); the rest are forced off")
     ap.add_argument("--prs", action="store_true", help="only the reviewed tasks made from merged PRs (pr_tasks.json)")
+    ap.add_argument("--heldout", action="store_true",
+                    help="only the held-out PR tasks (\"heldout\": true in pr_tasks.json): never tune a harness on these")
     ap.add_argument("--sweep", help="mentat: semicolon-separated switch sets run one after another on the same "
                     "tasks, each into OUT/<set>; 'base' (or base1, base2...) is all off, e.g. "
                     "'base1;READ_LEDGER;base2;TEST_FIRST,INTENT'. A set whose summary is finished is skipped (resume)")
@@ -442,7 +444,12 @@ def main() -> int:
         return sweep(a)
     pick = a.only.split(",") if a.only else (SMOKE if a.smoke else None)
     by_id = {t["id"]: t for t in ALL_TASKS}  # --only order is run order (--stop-zero reads the first N)
-    tasks = [by_id[i] for i in pick if i in by_id] if pick else list(PR_TASKS if a.prs else TASKS)
+    if pick:
+        tasks = [by_id[i] for i in pick if i in by_id]
+    elif a.heldout:
+        tasks = [t for t in PR_TASKS if t.get("heldout")]
+    else:
+        tasks = list(PR_TASKS if a.prs else TASKS)
     switches = {"MENTAT_WORKING_MEMORY": "1" if a.working_memory else "0", "MENTAT_CODE_MAP": "1" if a.code_map else "0",
                 "MENTAT_EDIT_CHECK": "1" if a.edit_check == "on" else "0"}
     sys.path.insert(0, str(Path(a.harness) / "src"))
