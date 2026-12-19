@@ -457,6 +457,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         if code:
             has = vscode.REMOTE_WSL in vscode.extensions(code)
             (ok if has else bad)("WSL extension " + ("installed" if has else "missing"))
+        if windows.DISTRO in dist:
+            (ok if windows.wsl_online() else bad)("WSL internet access (github.com, model registry)")
         print(f"\nRun inside WSL for the rest:  wsl -d {windows.DISTRO} -- ~/.local/bin/uvx mentat doctor")
         return 0
 

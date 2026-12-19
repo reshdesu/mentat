@@ -23,9 +23,10 @@ uvx --from git+https://github.com/mentat-hq/mentat mentat setup
 **Windows (PowerShell)**
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-uvx --from git+https://github.com/mentat-hq/mentat mentat setup
+irm https://raw.githubusercontent.com/mentat-hq/mentat/main/install.ps1 | iex
 ```
+
+This installs git and uv if they are missing, then runs `mentat setup`.
 
 On Windows this installs WSL with Ubuntu, VS Code and its WSL extension, then runs the Linux setup
 inside WSL. The first run may stop after installing Ubuntu: open Ubuntu once to create your Linux
