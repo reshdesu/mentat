@@ -109,6 +109,7 @@ const CHANNEL = readChannel();
 
 /* The prod CLI runs `mentat try`: a PR's own CLI may predate it. */
 function prodMentat() {
+  if (process.env.MENTAT_TRY_CLI) return process.env.MENTAT_TRY_CLI;  // the real VS Code check's stub (never installs)
   const localBin = path.join(os.homedir(), ".local", "bin", "mentat");
   return fs.existsSync(localBin) ? localBin : "mentat";
 }
@@ -876,49 +877,50 @@ class MentatViewProvider {
     }
   }
 
-  /* Run the prod CLI's `mentat try ... --json` and resolve with its one JSON line. */
+  /* Run the prod CLI's `mentat try ... --json` and resolve with its one JSON line. A title shows a
+     notification while it runs; without one it runs quietly (the Settings page shows its own state). */
   _mentatTry(args, title) {
-    return vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title }, () =>
-      new Promise((resolve) => {
-        cp.execFile(prodMentat(), ["try", ...args, "--json"], { timeout: 600000, windowsHide: true }, (err, stdout, stderr) => {
-          let res = null;
-          try { res = JSON.parse(String(stdout || "").trim().split("\n").pop()); } catch (_) { res = null; }
-          if (!res) {
-            const detail = String(stderr || (err && err.message) || "no output").trim();
-            res = { error: /invalid choice/.test(detail) ? "update mentat first" : detail.slice(-300) };
-          }
-          resolve(res);
-        });
-      }));
+    const run = () => new Promise((resolve) => {
+      cp.execFile(prodMentat(), ["try", ...args, "--json"], { timeout: 600000, windowsHide: true }, (err, stdout, stderr) => {
+        let res = null;
+        try { res = JSON.parse(String(stdout || "").trim().split("\n").pop()); } catch (_) { res = null; }
+        if (!res) {
+          const detail = String(stderr || (err && err.message) || "no output").trim();
+          res = { error: /invalid choice/.test(detail) ? "update mentat first" : detail.slice(-300) };
+        }
+        resolve(res);
+      });
+    });
+    return title ? vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title }, run) : run();
   }
 
-  /* Try PR: pick an open PR with green CI (or Back to main) and install it into the "mentat dev"
-     profile. From prod, a dev window opens; inside the dev window, it reloads. */
-  async _tryPr() {
-    const list = await this._mentatTry(["--list"], "Listing PRs...");
-    if (list.error) {
-      vscode.window.showErrorMessage(`Try PR: ${list.error}`);
-      return;
-    }
-    const cur = list.current || {};
-    const items = [{ label: "$(home) Back to main", description: cur.label === "main" ? "current" : undefined, ref: "main" }];
-    for (const p of list.prs || []) {
-      items.push({ label: `#${p.number} ${p.title}`, description: cur.pr === p.number ? "current" : undefined, ref: String(p.number) });
-    }
-    const pick = await vscode.window.showQuickPick(items, { placeHolder: (list.prs || []).length ? "Try in mentat dev" : "No green PRs" });
-    if (!pick) return;
-    const args = [pick.ref];
+  /* Try PR lives in Settings > Tools: the page lists open PRs with green CI (or Back to main) in place,
+     no quick pick at the top of the window. The chat menu's Try PR opens that row with the list open. */
+  _tryPr() {
+    vscode.commands.executeCommand("mentat.openSettings", "action:try_pr");
+  }
+
+  /** Open PRs with green CI and what the dev profile runs now: {prs, current} or {error}. */
+  _tryPrList() {
+    return this._mentatTry(["--list"]);
+  }
+
+  /** Install a PR (or "main") into the "mentat dev" profile. From prod, a dev window opens; inside the
+      dev window, it reloads. Resolves with the CLI's result ({current} or {error}). */
+  async _tryPrInstall(ref) {
+    const args = [ref];
     if (!CHANNEL) args.push("--open", this._workspaceRoot());
-    const res = await this._mentatTry(args, `Installing ${pick.ref === "main" ? "main" : "PR " + pick.ref}...`);
+    const res = await this._mentatTry(args, `Installing ${ref === "main" ? "main" : "PR " + ref}...`);
     if (res.error) {
       vscode.window.showErrorMessage(`Try PR: ${res.error}`);
-      return;
+      return res;
     }
     if (CHANNEL) {
       vscode.commands.executeCommand("workbench.action.reloadWindow");
     } else {
       vscode.window.setStatusBarMessage(`$(beaker) mentat dev: ${res.current.label}`, 6000);
     }
+    return res;
   }
 
   async _runUpdate() {
@@ -1668,6 +1670,8 @@ function activate(context) {
     vscode.commands.registerCommand("mentat.update", () => viewProvider._runUpdate()),
     vscode.commands.registerCommand("mentat.serverMenu", () => viewProvider.serverMenu()),
     vscode.commands.registerCommand("mentat.menuAction", (action) => viewProvider._menuAction(String(action || ""))),
+    vscode.commands.registerCommand("mentat.tryPrList", () => viewProvider._tryPrList()),
+    vscode.commands.registerCommand("mentat.tryPrInstall", (ref) => viewProvider._tryPrInstall(String(ref || "main"))),
     vscode.commands.registerCommand("mentat.history", () => viewProvider.showHistory()),
     vscode.commands.registerCommand("mentat.incognito", () => viewProvider.setIncognito(true)),
     vscode.commands.registerCommand("mentat.askSelection", () => viewProvider.askSelection()),

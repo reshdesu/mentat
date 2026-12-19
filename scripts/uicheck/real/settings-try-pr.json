@@ -1,0 +1,39 @@
+{
+  "name": "settings-try-pr",
+  "about": "Real VS Code check: Settings > Tools > Try a PR opens its PR list in place under the row (Back to main, then green PRs, the current one marked), no quick pick at the top of the window; clicking a PR installs it and marks it current. The section strip ends with an Update icon, so updating needs no scroll. `mentat try` is a stub (stubs/mentat-try.sh) that never installs. Run: node scripts/vscode-real-check.mjs scripts/uicheck/real/settings-try-pr.json --theme dark,light",
+  "tryStub": "scripts/uicheck/real/stubs/mentat-try.sh",
+  "model": { "model": "fake:1b", "turns": [], "default": "OK." },
+  "steps": [
+    { "workbench": ".part.sidebar .action-label.codicon-gear" },
+    { "frame": "settings", "timeout": 15000 },
+    { "wait": "!!document.querySelector('#navUpdate') && !!document.querySelector('#set-action\\\\:try_pr .act')", "timeout": 8000 },
+    {
+      "assert": "(() => { const s = document.getElementById('secNav'), u = document.getElementById('navUpdate'), nav = [...s.querySelectorAll('.nav-btn')]; const sb = s.getBoundingClientRect(), ub = u.getBoundingClientRect(), prev = nav[nav.length - 2].getBoundingClientRect(); return nav[nav.length - 1] === u && ub.width === 28 && ub.height === 28 && Math.abs(ub.top - prev.top) < 1 && ub.left - prev.right > 40 && ub.right <= sb.right + 0.5 && u.dataset.tip === 'Update mentat'; })()",
+      "msg": "Update icon sits at the right end of the section strip, same size and line as the section icons"
+    },
+    { "shot": "nav-update", "crop": ".sticky", "pad": 0 },
+    { "js": "(() => { const r = document.getElementById('set-action:try_pr'); r.scrollIntoView({block: 'center'}); r.querySelector('.act').click(); return 'clicked Pick'; })()" },
+    { "wait": "document.querySelectorAll('#set-action\\\\:try_pr .pr-opt').length === 3", "timeout": 10000 },
+    { "workbenchAssert": "(() => !document.querySelector('.quick-input-widget') || getComputedStyle(document.querySelector('.quick-input-widget')).display === 'none')()", "msg": "no quick pick opens at the top of the window" },
+    {
+      "assert": "(() => { const r = document.getElementById('set-action:try_pr'), l = r.querySelector('.pr-list'), o = [...l.querySelectorAll('.pr-opt')]; const rb = r.getBoundingClientRect(), lb = l.getBoundingClientRect(), info = r.firstElementChild.getBoundingClientRect(); return !l.hidden && lb.top >= info.bottom && lb.left >= rb.left + 15 && lb.right <= rb.right - 15 && o[0].dataset.ref === 'main' && o[0].classList.contains('on') && o[0].querySelector('.pr-tag').textContent === 'current' && o[1].querySelector('.pr-num').textContent === '#482' && o.every((x) => x.getBoundingClientRect().height === 28) && r.querySelector('.act').getAttribute('aria-expanded') === 'true'; })()",
+      "msg": "list opens inside the row, under its label: Back to main (current), then #482 and #479"
+    },
+    {
+      "assert": "(() => { const t = document.querySelector('#set-action\\\\:try_pr .pr-opt[data-ref=\"479\"] .pr-title'); const b = t.getBoundingClientRect(); return getComputedStyle(t).textOverflow === 'ellipsis' && getComputedStyle(t).whiteSpace === 'nowrap' && b.right <= t.closest('.pr-opt').getBoundingClientRect().right; })()",
+      "msg": "a long title stays on one line (ellipsis when too long) inside its row"
+    },
+    { "shot": "pr-list", "crop": "#set-action\\:try_pr", "pad": 8 },
+    { "js": "(() => { document.querySelector('#set-action\\\\:try_pr .pr-opt[data-ref=\"482\"]').click(); return 'picked 482'; })()" },
+    { "wait": "document.querySelector('#set-action\\\\:try_pr .pr-opt[data-ref=\"482\"]').classList.contains('on')", "timeout": 15000 },
+    {
+      "assert": "(() => { const o = [...document.querySelectorAll('#set-action\\\\:try_pr .pr-opt')]; return o.length === 3 && o.filter((x) => x.classList.contains('on')).map((x) => x.dataset.ref).join() === '482' && o[1].querySelector('.pr-tag').textContent === 'current' && o[0].querySelector('.pr-tag').textContent === ''; })()",
+      "msg": "after installing, #482 is marked current and main is not"
+    },
+    { "shot": "pr-installed", "crop": "#set-action\\:try_pr", "pad": 8 },
+    { "js": "(() => { document.querySelector('#set-action\\\\:try_pr .act').click(); return 'clicked Pick again'; })()" },
+    { "assert": "document.querySelector('#set-action\\\\:try_pr .pr-list').hidden && document.querySelector('#set-action\\\\:try_pr .act').getAttribute('aria-expanded') === 'false'", "msg": "Pick again closes the list" },
+    { "shot": "window" }
+  ],
+  "engine": "real"
+}

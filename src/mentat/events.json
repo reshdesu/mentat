@@ -301,8 +301,20 @@
    "agent",
    "panel"
   ],
+  "pr_done": [
+   "panel"
+  ],
+  "pr_list": [
+   "panel"
+  ],
+  "pr_try": [
+   "panel"
+  ],
   "progress": [
    "agent",
+   "panel"
+  ],
+  "prs": [
    "panel"
   ],
   "rail_style": [

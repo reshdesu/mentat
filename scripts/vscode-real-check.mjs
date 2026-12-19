@@ -296,6 +296,8 @@ async function startSandbox(theme, recipe = {}) {
   else env.MENTAT_HOSTS = "off";
   env.MENTAT_HW = env.MENTAT_HW || "full";  // same hardware tier on every machine
   Object.assign(env, recipe.env || {});  // recipe "env", e.g. MENTAT_HW=cpu
+  // Try a PR never installs from a sandbox: a recipe's stub answers `mentat try`, else it fails at once.
+  env.MENTAT_TRY_CLI = recipe.tryStub ? path.resolve(ROOT, recipe.tryStub) : "false";
   // Recipe "modelEnsureStub": "stub.sh" lets the start-up model check run, with that stub as the agent's python3
   // (it answers `models ensure`, see scripts/uicheck/real/stubs/model-ensure.sh). Without a stub it stays off.
   if (recipe.modelEnsureStub && ext.devRoot) {  // the stub is only used with a dev agent (not --installed)

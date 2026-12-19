@@ -25,6 +25,7 @@ code { font-family: var(--vscode-editor-font-family, monospace); font-size: 0.92
 .nav-btn:hover { color: var(--vscode-foreground); background: color-mix(in srgb, var(--mode-soft) 12%, transparent); }
 .nav-btn[aria-current="true"] { color: var(--mode-ink); background: color-mix(in srgb, var(--mode-accent) 16%, transparent); }
 .nav-btn:focus-visible { outline: 1px solid var(--mode-accent); outline-offset: 1px; }
+.nav-update { margin-left: auto; }
 .section { scroll-margin-top: 112px; }
 .glyph { width: 30px; height: 30px; color: var(--mode-accent); flex-shrink: 0; }
 .titles { flex: 1; min-width: 0; }
@@ -237,3 +238,20 @@ body:not(.vscode-light) .ver.off { color: #d9773a; } /* ember lifted to 4.5:1 on
 .act.danger { color: var(--m-danger); border-color: color-mix(in srgb, var(--m-danger) 45%, transparent); }
 .act.danger:hover, .act.danger.armed { color: var(--m-danger); border-color: var(--m-danger); background: color-mix(in srgb, var(--m-danger) 12%, transparent); }
 .act[hidden] { display: none; }
+
+/* Try a PR: the list opens in place under its row, full width */
+.pr-list { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 1px; padding: 4px; border-radius: 8px;
+  max-height: 240px; overflow-y: auto; scrollbar-width: thin;
+  border: 1px solid color-mix(in srgb, var(--mode-soft) 26%, transparent); }
+.pr-list[hidden] { display: none; }
+.pr-opt { display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 8px; border: 0; border-radius: 5px;
+  background: transparent; text-align: left; font-size: 12.5px; color: var(--vscode-foreground); min-width: 0; }
+.pr-opt:hover, .pr-opt:focus-visible { background: color-mix(in srgb, var(--mode-accent) 12%, transparent); outline: none; }
+.pr-opt.on { color: var(--mode-ink); font-weight: 600; }
+.pr-list.busy .pr-opt { cursor: progress; }
+.pr-ico { display: inline-flex; width: 38px; flex-shrink: 0; color: var(--mode-soft); }
+.pr-ico svg { width: 14px; height: 14px; }
+.pr-num { width: 38px; flex-shrink: 0; font-family: var(--vscode-editor-font-family, monospace); font-size: 11.5px; color: var(--mode-soft); }
+.pr-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-tag { flex-shrink: 0; font-size: 11px; font-weight: 400; color: var(--mode-soft); }
+.pr-note { padding: 4px 8px; font-size: 12px; color: var(--vscode-descriptionForeground); }

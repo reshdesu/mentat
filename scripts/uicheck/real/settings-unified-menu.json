@@ -42,8 +42,8 @@
       "msg": "Tools shows the version"
     },
     {
-      "assert": "document.querySelectorAll('#secNav .nav-btn svg').length === 6 && document.querySelector('#secNav .nav-btn[aria-current=\"true\"]').dataset.sec === 'sec-agent'",
-      "msg": "a strip of six section icons, Agent marked at the top"
+      "assert": "document.querySelectorAll('#secNav .nav-btn[data-sec] svg').length === 6 && !!document.querySelector('#navUpdate') && document.querySelector('#secNav .nav-btn[aria-current=\"true\"]').dataset.sec === 'sec-agent'",
+      "msg": "a strip of six section icons plus Update, Agent marked at the top"
     },
     {
       "assert": "[...document.querySelectorAll('.act')].every((b) => b.querySelector('svg')) && ![...document.querySelectorAll('.chips')].some((c) => c.getClientRects().length && !c.children.length)",

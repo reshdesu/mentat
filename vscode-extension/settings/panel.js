@@ -93,7 +93,7 @@ const SECTIONS = [
     { info: "sources", label: "Model sources", description: "Tried left to right." },
     { action: "remove_model", label: "Remove model", description: "Delete a downloaded model to free disk.", button: "Remove", icon: "trash", danger: true },
     { action: "update", label: "Update mentat", description: "", button: "Update", icon: "download" },
-    { action: "try_pr", label: "Try a PR", description: "Install a pull request's build to test it.", button: "Pick", icon: "branch" },
+    { action: "try_pr", label: "Try a PR", control: "prs", description: "Install a pull request's build to test it.", button: "Pick", icon: "branch" },
     { key: "command", label: "mentat CLI", control: "text", placeholder: "mentat", mono: true, description: "" },
     { info: "version", label: "Version" },
   ] },
@@ -294,6 +294,12 @@ class SettingsPanel {
         vscode.window.showErrorMessage(`Could not save model sources: ${err.message}`);
       }
       this.postState();
+    } else if (m.type === "pr_list") {
+      const res = await vscode.commands.executeCommand("mentat.tryPrList").then((r) => r || { error: "no answer" }, (e) => ({ error: String(e && e.message || e) }));
+      this.post({ type: "prs", ...res });
+    } else if (m.type === "pr_try" && /^(main|\d+)$/.test(String(m.ref || ""))) {
+      const res = await vscode.commands.executeCommand("mentat.tryPrInstall", String(m.ref)).then((r) => r || { error: "no answer" }, (e) => ({ error: String(e && e.message || e) }));
+      this.post({ type: "pr_done", ref: String(m.ref), ...res });
     } else if (m.type === "reload_window") {
       vscode.commands.executeCommand("workbench.action.reloadWindow");
     } else if (m.type === "open_json") {

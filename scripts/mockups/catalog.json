@@ -97,7 +97,8 @@
         "settings-unified-menu",
         "settings-mode-accent",
         "settings-version",
-        "settings-sources"
+        "settings-sources",
+        "settings-try-pr"
       ]
     },
     {
@@ -145,6 +146,10 @@
     "settings-mode-accent/settings-shai-hulud": "Settings in Shai-Hulud mode (ibad)",
     "settings-mode-accent/window": "Settings beside the chat",
     "settings-sources/window": "Settings: Model sources pills (Docker Hub, Ollama, Hugging Face)",
+    "settings-try-pr/nav-update": "Settings: Update icon at the end of the section strip",
+    "settings-try-pr/pr-list": "Settings: Try a PR list open in place (Back to main current)",
+    "settings-try-pr/pr-installed": "Settings: Try a PR after installing #482",
+    "settings-try-pr/window": "Settings: Try a PR list closed again",
     "hosts-view/running": "Hosts popover, a command running",
     "ssh-activity/running": "SSH icon and row while a command runs",
     "ssh-terminal/terminal": "Host terminal beside the open file",
