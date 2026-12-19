@@ -59,6 +59,23 @@ for (const [dir, abs] of pages) for (const f of fs.readdirSync(abs).filter((n) =
     for (const lit of (m[1] || m[2] || m[3]).matchAll(/"((?:[^"\\]|\\.)*)"/g)) longTip(lit[1], lineAt(m.index));
   }
 }
+// One-line UI copy has no trailing period (.mentat/rules.md): labels, descriptions, subtitles, placeholders and
+// tooltips. Text of two or more sentences keeps its periods. Checked: data-tip, <p class="sub">, description/label/
+// placeholder strings in settings/panel.js, and the setting descriptions in package.json.
+{
+  const oneLine = (s) => { const t = s.trim(); return t.endsWith(".") && !t.endsWith("...") && !/[.!?]\s+\S/.test(t); };
+  const bad = (at, s) => { ok = false; console.log(`FAILED: ${at} trailing period on a one-line string: ${JSON.stringify(s.slice(0, 60))}`); };
+  const scan = (rel, text, re) => { for (const m of text.matchAll(re)) if (oneLine(m[1])) bad(`${rel}:${text.slice(0, m.index).split("\n").length}`, m[1]); };
+  for (const [dir, abs] of pages) for (const f of fs.readdirSync(abs).filter((n) => /\.(js|html)$/.test(n))) {
+    const t = fs.readFileSync(path.join(abs, f), "utf8");
+    scan(`${dir}/${f}`, t, /\bdata-tip="([^"{}$]*)"/g);
+    scan(`${dir}/${f}`, t, /<p class="sub">([^<{]*)<\/p>/g);
+    if (dir === "settings" && f === "panel.js") scan(`${dir}/${f}`, t, /\b(?:description|label|placeholder)\s*:\s*"((?:[^"\\]|\\.)*)"/g);
+  }
+  const pkg = JSON.parse(fs.readFileSync(path.join(extDir, "package.json"), "utf8"));
+  const props = Object.assign({}, ...[].concat(pkg.contributes?.configuration || []).map((c) => c.properties || {}));
+  for (const [k, v] of Object.entries(props)) for (const key of ["description", "markdownDescription"]) if (v[key] && oneLine(v[key])) bad(`package.json ${k}`, v[key]);
+}
 { // the host's popover tooltips: Auto preset details and Shai-Hulud folder reasons
   const ext = fs.readFileSync(path.join(extDir, "extension.js"), "utf8");
   for (const m of ext.matchAll(/detail: "([^"]*)"|add\([^,]+, "[a-z]+", (?:[^,?]*\? )?"([^"]*)"(?: : "([^"]*)")?/g))

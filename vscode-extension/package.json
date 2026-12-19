@@ -136,27 +136,27 @@
         "mentat.command": {
           "type": "string",
           "default": "mentat",
-          "description": "CLI path."
+          "description": "CLI path"
         },
         "mentat.model": {
           "type": "string",
           "default": "",
-          "description": "Blank uses default."
+          "description": "Blank uses default"
         },
         "mentat.autoEdit": {
           "type": "boolean",
           "default": false,
-          "description": "Skip diff prompts."
+          "description": "Skip diff prompts"
         },
         "mentat.autoChecks": {
           "type": "boolean",
           "default": true,
-          "description": "Test and fix edits."
+          "description": "Test and fix edits"
         },
         "mentat.workerWorktrees": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Workers edit in their own git worktree and branch, with an undoable checkpoint per step."
+          "markdownDescription": "Workers edit in their own git worktree and branch, with an undoable checkpoint per step"
         },
         "mentat.reviewer": {
           "type": "string",
@@ -166,12 +166,12 @@
         "mentat.orchestrator": {
           "type": "boolean",
           "default": true,
-          "description": "Router plus workers."
+          "description": "Router plus workers"
         },
         "mentat.attribution": {
           "type": "boolean",
           "default": true,
-          "description": "Credit mentat."
+          "description": "Credit mentat"
         },
         "mentat.allowCommands": {
           "type": "array",
@@ -196,7 +196,7 @@
             "Older deleted",
             "Older deleted"
           ],
-          "description": "Keep chats."
+          "description": "Keep chats"
         },
         "mentat.railStyle": {
           "type": "string",
@@ -211,7 +211,7 @@
             "Pulsing worm",
             "Minimal dots"
           ],
-          "description": "Chat turn rail."
+          "description": "Chat turn rail"
         },
         "mentat.autoPresets": {
           "type": "array",

@@ -26,11 +26,11 @@
       "js": "(() => { const r = document.getElementById('set-info:version'); r.scrollIntoView({block: 'center'}); return 'version chip ' + r.querySelector('.ver').textContent + ' / ' + r.querySelector('.desc').textContent; })()"
     },
     {
-      "assert": "(() => { const r = document.getElementById('set-info:version'); const v = r.querySelector('.ver').textContent; return /^\\d+\\.\\d+\\.\\d+$/.test(v) && v !== '0.1.0' && r.querySelector('.act').hidden && r.querySelector('.desc').textContent === 'Agent and extension.'; })()",
+      "assert": "(() => { const r = document.getElementById('set-info:version'); const v = r.querySelector('.ver').textContent; return /^\\d+\\.\\d+\\.\\d+$/.test(v) && v !== '0.1.0' && r.querySelector('.act').hidden && r.querySelector('.desc').textContent === 'Agent and extension'; })()",
       "msg": "Advanced should show one x.y.z version, agent in step, no Update button"
     },
     {
-      "wait": "document.querySelector('#set-info\\\\:version .desc').textContent === 'Agent and extension.'",
+      "wait": "document.querySelector('#set-info\\\\:version .desc').textContent === 'Agent and extension'",
       "timeout": 20000
     },
     {
@@ -43,13 +43,13 @@
       "pad": 8
     },
     {
-      "js": "(() => { const v = document.querySelector('#set-info\\\\:version .ver').textContent; window.dispatchEvent(new MessageEvent('message', { data: { type: 'state', sections: [{ title: 'Advanced', rows: [{ key: 'info:version', control: 'version', value: v, agentVersion: '0.1.200', description: 'Agent differs.' }] }] } })); return 'simulated agent 0.1.200'; })()"
+      "js": "(() => { const v = document.querySelector('#set-info\\\\:version .ver').textContent; window.dispatchEvent(new MessageEvent('message', { data: { type: 'state', sections: [{ title: 'Advanced', rows: [{ key: 'info:version', control: 'version', value: v, agentVersion: '0.1.200', description: 'Agent differs' }] }] } })); return 'simulated agent 0.1.200'; })()"
     },
     {
       "sleep": 200
     },
     {
-      "assert": "(() => { const r = document.getElementById('set-info:version'), c = r.querySelector('.ver'), u = r.querySelector('.act'); const rgb = (v) => v.match(/[\\d.]+/g).slice(0, 3).map((n) => /^color\\(/.test(v) ? Number(n) * 255 : Number(n)); const L = (v) => { const [a, g, b] = rgb(v).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * a + 0.7152 * g + 0.0722 * b; }; const x = L(getComputedStyle(c).color), y = L(getComputedStyle(document.body).backgroundColor); window.__vcr = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); return /^ext .* · agent 0\\.1\\.200$/.test(c.textContent) && c.classList.contains('off') && !u.hidden && r.querySelector('.desc').textContent === 'Agent differs.' && window.__vcr >= 4.5; })()",
+      "assert": "(() => { const r = document.getElementById('set-info:version'), c = r.querySelector('.ver'), u = r.querySelector('.act'); const rgb = (v) => v.match(/[\\d.]+/g).slice(0, 3).map((n) => /^color\\(/.test(v) ? Number(n) * 255 : Number(n)); const L = (v) => { const [a, g, b] = rgb(v).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * a + 0.7152 * g + 0.0722 * b; }; const x = L(getComputedStyle(c).color), y = L(getComputedStyle(document.body).backgroundColor); window.__vcr = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); return /^ext .* · agent 0\\.1\\.200$/.test(c.textContent) && c.classList.contains('off') && !u.hidden && r.querySelector('.desc').textContent === 'Agent differs' && window.__vcr >= 4.5; })()",
       "msg": "lagging agent: both versions in ember (4.5:1), Update shown"
     },
     {

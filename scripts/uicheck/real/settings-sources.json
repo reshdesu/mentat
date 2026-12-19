@@ -68,7 +68,7 @@
       "sleep": 400
     },
     {
-      "assert": "(() => { const r = document.getElementById('set-info:sources'), o = r.querySelector('button[data-source=ollama]'); return o.getAttribute('aria-pressed') === 'true' && o.getAttribute('aria-disabled') === 'true' && o.querySelector('.pill-n').textContent === '1' && r.querySelector('button[data-source=docker] .pill-n').textContent === '' && r.querySelector('.pill-about').textContent === 'One must stay on.'; })()",
+      "assert": "(() => { const r = document.getElementById('set-info:sources'), o = r.querySelector('button[data-source=ollama]'); return o.getAttribute('aria-pressed') === 'true' && o.getAttribute('aria-disabled') === 'true' && o.querySelector('.pill-n').textContent === '1' && r.querySelector('button[data-source=docker] .pill-n').textContent === '' && r.querySelector('.pill-about').textContent === 'One must stay on'; })()",
       "msg": "the last source on stays on and says so"
     },
     {

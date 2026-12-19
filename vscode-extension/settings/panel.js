@@ -60,28 +60,28 @@ function sourcesOn() {
 // Ollama and build commands sit together under Tools (issue 321).
 const SECTIONS = [
   { id: "agent", title: "Agent", rows: [
-    { key: "model", label: "Model", control: "text", placeholder: "mentat's default", suggest: "models", fixed: [""], description: "Blank uses mentat's default." },
-    { key: "orchestrator", label: "Orchestrator", control: "toggle", description: "A conductor plans and workers do the steps." },
-    { key: "workerWorktrees", label: "Worker worktrees", control: "toggle", description: "Each worker edits on its own branch, with a checkpoint per step." },
-    { key: "autoEdit", label: "Apply edits without asking", control: "toggle", description: "Skip the diff card." },
-    { key: "autoChecks", label: "Check after edits", control: "toggle", description: "Run the tests after an edit and fix what fails." },
-    { key: "reviewer", label: "Reviewer", control: "text", placeholder: "auto", suggest: "models", fixed: ["auto", "off"], description: "A second model checks each diff." },
-    { key: "attribution", label: "Sign commits", control: "toggle", description: "Add mentat as co-author." },
+    { key: "model", label: "Model", control: "text", placeholder: "mentat's default", suggest: "models", fixed: [""], description: "Blank uses mentat's default" },
+    { key: "orchestrator", label: "Orchestrator", control: "toggle", description: "A conductor plans and workers do the steps" },
+    { key: "workerWorktrees", label: "Worker worktrees", control: "toggle", description: "Each worker edits on its own branch, with a checkpoint per step" },
+    { key: "autoEdit", label: "Apply edits without asking", control: "toggle", description: "Skip the diff card" },
+    { key: "autoChecks", label: "Check after edits", control: "toggle", description: "Run the tests after an edit and fix what fails" },
+    { key: "reviewer", label: "Reviewer", control: "text", placeholder: "auto", suggest: "models", fixed: ["auto", "off"], description: "A second model checks each diff" },
+    { key: "attribution", label: "Sign commits", control: "toggle", description: "Add mentat as co-author" },
   ] },
   { id: "permissions", title: "Permissions", rows: [
-    { key: "allowCommands", label: "Allowed commands", control: "chips", placeholder: "e.g. docker compose ps", description: "Run without asking." },
-    { action: "rules", label: "Approved commands", description: "What you allowed from a card.", button: "Manage", icon: "list" },
-    { action: "add_folder", label: "Readable folders", description: "Folders outside the project mentat may read.", button: "Add", icon: "folder" },
-    { action: "trust_env", label: ".env values", description: "Values mentat may see unmasked.", button: "Choose", icon: "key" },
-    { action: "auto_presets", setting: "autoPresets", label: "Auto presets", description: "Your own Auto modes, picked from the Auto popover.", button: "Edit", icon: "edit" },
+    { key: "allowCommands", label: "Allowed commands", control: "chips", placeholder: "e.g. docker compose ps", description: "Run without asking" },
+    { action: "rules", label: "Approved commands", description: "What you allowed from a card", button: "Manage", icon: "list" },
+    { action: "add_folder", label: "Readable folders", description: "Folders outside the project mentat may read", button: "Add", icon: "folder" },
+    { action: "trust_env", label: ".env values", description: "Values mentat may see unmasked", button: "Choose", icon: "key" },
+    { action: "auto_presets", setting: "autoPresets", label: "Auto presets", description: "Your own Auto modes, picked from the Auto popover", button: "Edit", icon: "edit" },
   ] },
   { id: "project", title: "Project", rows: [
-    { action: "profile", label: "Profile", description: "A specialist role for this project.", button: "Choose", icon: "person" },
-    { action: "agent_rules", label: "Agent rules", description: "Rules mentat always follows.", button: "Edit", icon: "edit" },
-    { action: "init", label: "Project rules", description: "Write .mentat/rules.md from the code.", button: "Generate", icon: "spark" },
+    { action: "profile", label: "Profile", description: "A specialist role for this project", button: "Choose", icon: "person" },
+    { action: "agent_rules", label: "Agent rules", description: "Rules mentat always follows", button: "Edit", icon: "edit" },
+    { action: "init", label: "Project rules", description: "Write .mentat/rules.md from the code", button: "Generate", icon: "spark" },
   ] },
   { id: "chat", title: "Chat", rows: [
-    { action: "starters", label: "Starters", description: "Chips on the new chat screen.", button: "Edit", icon: "edit" },
+    { action: "starters", label: "Starters", description: "Chips on the new chat screen", button: "Edit", icon: "edit" },
     { key: "historyKeep", label: "Keep chats", control: "segmented", description: "" },
   ] },
   { id: "appearance", title: "Appearance", rows: [
@@ -89,11 +89,11 @@ const SECTIONS = [
   ] },
   { id: "tools", title: "Tools", rows: [
     { action: "start", label: "Ollama", control: "service", description: "" },
-    { action: "unload", label: "Unload model", control: "unload", description: "Frees GPU memory; it reloads on the next prompt.", button: "Unload", icon: "eject" },
-    { info: "sources", label: "Model sources", description: "Tried left to right." },
-    { action: "remove_model", label: "Remove model", description: "Delete a downloaded model to free disk.", button: "Remove", icon: "trash", danger: true },
+    { action: "unload", label: "Unload model", control: "unload", description: "Frees GPU memory; it reloads on the next prompt", button: "Unload", icon: "eject" },
+    { info: "sources", label: "Model sources", description: "Tried left to right" },
+    { action: "remove_model", label: "Remove model", description: "Delete a downloaded model to free disk", button: "Remove", icon: "trash", danger: true },
     { action: "update", label: "Update mentat", description: "", button: "Update", icon: "download" },
-    { action: "try_pr", label: "Try a PR", description: "Install a pull request's build to test it.", button: "Pick", icon: "branch" },
+    { action: "try_pr", label: "Try a PR", description: "Install a pull request's build to test it", button: "Pick", icon: "branch" },
     { key: "command", label: "mentat CLI", control: "text", placeholder: "mentat", mono: true, description: "" },
     { info: "version", label: "Version" },
   ] },
@@ -208,12 +208,12 @@ class SettingsPanel {
         const ext = pkgVersion();
         const agent = SettingsPanel.agentVersion || "";
         return { ...spec, control: "version", key: "info:version", value: ext, agentVersion: agent,
-          description: agent && agent !== ext ? "Agent differs." : "Agent and extension." };
+          description: agent && agent !== ext ? "Agent differs" : "Agent and extension" };
       }
       if (spec.info === "sources") {
         const locked = Boolean(String(process.env.MENTAT_MODEL_SOURCES || "").trim());
         return { ...spec, control: "sources", key: "info:sources", options: MODEL_SOURCES, value: sourcesOn(), locked,
-          description: locked ? "Set by MENTAT_MODEL_SOURCES." : spec.description };
+          description: locked ? "Set by MENTAT_MODEL_SOURCES" : spec.description };
       }
       const s = sch[spec.key];
       if (!s) return null;

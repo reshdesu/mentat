@@ -22,8 +22,8 @@ Keep it under 3000 characters (mentat reads no more). Add a lesson only with an 
 11. CSS: never add global rules or `!important` to fix one widget; scope the rule to that widget. [#134]
 12. A UI fix is done only when `node scripts/vscode-real-check.mjs <recipe.json>` passes, then again with
     `--my-profile`. Quote both PASS/FAIL lines and the measurements. [PR 163]
-13. UI is minimal and themed: icons, tips of 6 words max, no native controls. No hex/rgb
-    colours outside palette.css; accents: var(--mode-accent). Fix THEME notes at once. [PR 171]
+13. UI is minimal and themed: icons, tips of 6 words max, no native controls, no period on one-line
+    text. No hex/rgb colours outside palette.css; accents: var(--mode-accent).
 14. Real VS Code checks are heavy: one at a time, `stop` every `open` sandbox, never relaunch in a loop
     (117 launches in an hour froze the PC). [Dec 17 freeze]
 15. Before a benchmark or long GPU job, call gpu_status. Start it only as

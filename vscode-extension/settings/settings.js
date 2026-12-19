@@ -375,7 +375,7 @@
         if (spec.locked || (i >= 0 && on.length === 1)) b.setAttribute("aria-disabled", "true");
         else b.removeAttribute("aria-disabled");
       }
-      about.textContent = !spec.locked && on.length === 1 ? "One must stay on." : "";
+      about.textContent = !spec.locked && on.length === 1 ? "One must stay on" : "";
     };
     row.update.push(paint);
     wrap.append(pills, about);
